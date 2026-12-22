@@ -181,7 +181,7 @@ function drawBase(){
  BASE.towns.filter(t=>Math.abs(t[1]-VC.lon)*KM*cl<R&&Math.abs(t[2]-VC.lat)*KM<R).sort((a,b)=>b[3]-a[3]).forEach(t=>{ctx.font='bold 12px sans-serif';const w=ctx.measureText(t[0]).width,x=X(t[1]),y=Y(t[2]),r={x:x+5,y:y-13,w:w+2,h:14};
   if(placed.some(q=>r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y))return;placed.push(r);ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.strokeText(t[0],x+5,y-3);ctx.fillText(t[0],x+5,y-3);});
  ctx.restore();ctx.strokeStyle='#000';ctx.lineWidth=1;ctx.strokeRect(0,0,MW,MH);
- const sk=R>=80?50:R>=40?20:10;ctx.fillStyle='#000';ctx.fillRect(8,MH-14,sk/(2*R)*MW,4);ctx.font='bold 11px sans-serif';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeText(sk+' km',8,MH-18);ctx.fillText(sk+' km',8,MH-18);
+ const sk=R>=120?50:R>=80?50:R>=40?20:10;ctx.fillStyle='#000';ctx.fillRect(8,MH-14,sk/(2*R)*MW,4);ctx.font='bold 11px sans-serif';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeText(sk+' km',8,MH-18);ctx.fillText(sk+' km',8,MH-18);
  /* legend: colour bar with tick marks and numbers */
  const lx=10,ly=MH+18,lw=MW-20,lh=14;
  if(S.prod!=='sat'){for(let i=0;i<lw;i++){const cc=color(P.r,tmap(tm(lo+(hi-lo)*i/lw)));ctx.fillStyle='rgb('+cc.map(Math.round)+')';ctx.fillRect(lx+i,ly,1,lh);}
@@ -239,7 +239,7 @@ function ui(){const b1=$('b1'),b3=$('b3');b1.innerHTML=b3.innerHTML='';
  B(b3,'Auto rng: '+(S.auto?'on':'off'),S.auto,()=>{S.auto=!S.auto;save();ui();drawBase();}).classList.add('k2');
  B(b3,'Radar',RV.on,()=>{RV.on=!RV.on;ui();drawBase();});
  B(b3,'Satellite: '+satLabel(),SAT.mode!=='off',()=>{satNext();ui();drawBase();});
- B(b3,S.R+' km',false,()=>{S.R=S.R===20?40:S.R===40?60:S.R===60?100:20;save();ui();getData();});
+ B(b3,S.R+' km',false,()=>{S.R=S.R===20?40:S.R===40?60:S.R===60?100:S.R===100?150:20;save();ui();getData();});
  B(b3,'Refresh',false,()=>getData(true));
  B(b3,'GPS',false,gps);
  B(b3,'Place',false,place);}
